@@ -27,22 +27,70 @@ export default function Register({ passwordRules }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="first_name">First Name</Label>
                                 <Input
-                                    id="name"
+                                    id="first_name"
                                     type="text"
                                     required
                                     autoFocus
                                     tabIndex={1}
                                     autoComplete="name"
-                                    name="name"
-                                    placeholder="Full name"
+                                    name="first_name"
+                                    placeholder="First name"
                                 />
                                 <InputError
-                                    message={errors.name}
+                                    message={errors.first_name}
                                     className="mt-2"
                                 />
                             </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="middle_name">Middle Name</Label>
+                                <Input
+                                    id="middle_name"
+                                    type="text"
+                                    required
+                                    tabIndex={2}
+                                    autoComplete="name"
+                                    name="middle_name"
+                                    placeholder="Middle name"
+                                />
+                                <InputError
+                                    message={errors.middle_name}
+                                    className="mt-2"
+                                />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="last_name">Last Name</Label>
+                                <Input
+                                    id="last_name"
+                                    type="text"
+                                    required
+                                    tabIndex={3}
+                                    autoComplete="name"
+                                    name="last_name"
+                                    placeholder="Last name"
+                                />
+                                <InputError
+                                    message={errors.last_name}
+                                    className="mt-2"
+                                />
+                            </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="username">Username</Label>
+                                    <Input
+                                        id="username"
+                                        type="text"
+                                        required
+                                        tabIndex={4}
+                                        autoComplete="username"
+                                        name="username"
+                                        placeholder="username"
+                                    />
+                                    <InputError message={errors.username} />
+                                </div>
+                            
 
                             <div className="grid gap-2">
                                 <Label htmlFor="email">Email address</Label>
@@ -50,7 +98,7 @@ export default function Register({ passwordRules }: Props) {
                                     id="email"
                                     type="email"
                                     required
-                                    tabIndex={2}
+                                    tabIndex={5}
                                     autoComplete="email"
                                     name="email"
                                     placeholder="email@example.com"
@@ -63,7 +111,7 @@ export default function Register({ passwordRules }: Props) {
                                 <PasswordInput
                                     id="password"
                                     required
-                                    tabIndex={3}
+                                    tabIndex={6}
                                     autoComplete="new-password"
                                     name="password"
                                     placeholder="Password"
@@ -79,7 +127,7 @@ export default function Register({ passwordRules }: Props) {
                                 <PasswordInput
                                     id="password_confirmation"
                                     required
-                                    tabIndex={4}
+                                    tabIndex={7}
                                     autoComplete="new-password"
                                     name="password_confirmation"
                                     placeholder="Confirm password"
@@ -93,8 +141,9 @@ export default function Register({ passwordRules }: Props) {
                             <Button
                                 type="submit"
                                 className="mt-2 w-full"
-                                tabIndex={5}
+                                tabIndex={8}
                                 data-test="register-user-button"
+                                onClick={() => console.log(errors)}
                             >
                                 {processing && <Spinner />}
                                 Create account
@@ -103,7 +152,7 @@ export default function Register({ passwordRules }: Props) {
 
                         <div className="text-center text-sm text-muted-foreground">
                             Already have an account?{' '}
-                            <TextLink href={login()} tabIndex={6}>
+                            <TextLink href={login()} tabIndex={9}>
                                 Log in
                             </TextLink>
                         </div>

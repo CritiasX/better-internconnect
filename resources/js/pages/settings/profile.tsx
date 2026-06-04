@@ -52,7 +52,7 @@ export default function Profile({
                                 <Input
                                     id="name"
                                     className="mt-1 block w-full"
-                                    defaultValue={auth.user.name}
+                                    defaultValue={auth.user.first_name + ' ' + auth.user.middle_name + ' ' + auth.user.last_name}
                                     name="name"
                                     required
                                     autoComplete="name"
@@ -61,7 +61,7 @@ export default function Profile({
 
                                 <InputError
                                     className="mt-2"
-                                    message={errors.name}
+                                    message={errors.first_name || errors.middle_name || errors.last_name}
                                 />
                             </div>
 

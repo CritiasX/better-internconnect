@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react'
 import { Link } from '@inertiajs/react';
 import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -16,13 +17,57 @@ import {
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
+const mainNavItems: Record<string, NavItem[]> = {
+    "admin":[
+        {
+            title: "Dashboard",
+            href: dashboard(),
+            icon: LayoutGrid
+        },
+        {
+            title: "Endorse",
+            href: "#",
+            icon: LayoutGrid
+        },
+    ],
+    "adviser":[
+        {
+            title: "Dashboard",
+            href: dashboard(),
+            icon: LayoutGrid
+        },
+        {
+            title: "Sections",
+            href: "#",
+            icon: LayoutGrid
+        },
+    ],
+    "hte":[
+        {
+            title: "Dashboard",
+            href: dashboard(),
+            icon: LayoutGrid
+        },
+        {
+            title: "Endorsements",
+            href: "#",
+            icon: LayoutGrid
+        },
+    ],
+    "student":[
+        {
+            title: "Dashboard",
+            href: dashboard(),
+            icon: LayoutGrid
+        },
+        {
+            title: "Matches",
+            href: "/matches",
+            icon: LayoutGrid
+        },
+    ],
+};
+
 
 const footerNavItems: NavItem[] = [
     {
@@ -38,6 +83,8 @@ const footerNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
+    const { auth } = usePage().props;
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -53,7 +100,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                <NavMain items={mainNavItems[auth.user.role as string]} />
             </SidebarContent>
 
             <SidebarFooter>
